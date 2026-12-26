@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VelocityDM</title>
+    <style>:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark;--bg:#0b1120;--surface:#111c33;--border:#243452;--text:#f8fafc;--muted:#cbd5e1;--accent:#38bdf8;--accent-surface:#0c2a44;--badge-border:#475569;--badge-text:#e2e8f0;--button-bg:#1e293b;--button-hover:#29384f;--button-text:#f8fafc;--focus:#7dd3fc;--error:#fca5a5;--connected:#4ade80}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}@media (prefers-color-scheme:light){:root{--bg:#f8fafc;--surface:#fff;--border:#cbd5e1;--text:#0f172a;--muted:#334155;--accent:#0369a1;--accent-surface:#e0f2fe;--badge-border:#94a3b8;--badge-text:#1e293b;--button-bg:#0f172a;--button-hover:#1e293b;--button-text:#fff;--focus:#0284c7;--error:#b91c1c;--connected:#16a34a}}*{box-sizing:border-box}html,body{background:var(--bg);color:var(--text);margin:0;padding:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;font-size:14px;line-height:1.5}.popup{flex-direction:column;gap:14px;width:320px;padding:16px;display:flex}.header{align-items:center;gap:10px;display:flex}.brand-mark{background:var(--accent-surface);border:1px solid var(--border);border-radius:8px;flex-shrink:0;place-items:center;width:32px;height:32px;display:grid}.brand-mark svg{display:block}.brand-v-outer{color:var(--accent)}.brand-copy{min-width:0}.title{letter-spacing:-.01em;margin:0;font-size:16px;font-weight:700;line-height:1.25}.subtitle{color:var(--muted);margin:0;font-size:12px}.status-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;flex-direction:column;gap:8px;padding:12px 14px;display:flex}.status-header{align-items:center;gap:8px;display:flex}.status-indicator{border:2px solid var(--badge-border);background:0 0;border-radius:999px;flex-shrink:0;width:8px;height:8px}.status-indicator--connected{border-color:var(--connected);background:var(--connected)}.status-heading{color:var(--badge-text);margin:0;font-size:13px;font-weight:600}.status-copy{color:var(--muted);margin:0;font-size:13px}.media-copy{color:var(--muted);margin:0;font-size:12px}.setting-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;flex-direction:column;gap:8px;padding:12px 14px;display:flex}.setting-heading{color:var(--badge-text);margin:0;font-size:13px;font-weight:600}.setting-control{align-items:flex-start;gap:10px;display:flex}.setting-checkbox{width:16px;height:16px;accent-color:var(--accent);cursor:pointer;flex-shrink:0;margin:2px 0 0}.setting-checkbox:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.setting-checkbox:disabled{cursor:not-allowed;opacity:.6}.setting-label{color:var(--text);cursor:pointer;font-size:13px;font-weight:600}.setting-checkbox:disabled+.setting-label{color:var(--muted);cursor:not-allowed}.setting-copy{color:var(--muted);margin:0;font-size:12px}.setting-status{color:var(--badge-text);margin:0;font-size:12px;font-weight:500}.setting-status--error{color:var(--error)}.footer{justify-content:flex-end;gap:8px;display:flex}.close-button,.site-access-button{appearance:none;background:var(--button-bg);color:var(--button-text);border:1px solid var(--border);font:inherit;cursor:pointer;border-radius:8px;padding:6px 14px;font-size:13px;font-weight:600}.close-button:hover,.site-access-button:hover{background:var(--button-hover)}.close-button:focus-visible,.site-access-button:focus-visible{outline:2px solid var(--focus);outline-offset:2px}.site-access-button[hidden]{display:none}@media (forced-colors:active){.status-card,.setting-card,.brand-mark,.close-button,.site-access-button{border:1px solid buttontext}.close-button:focus-visible,.site-access-button:focus-visible,.setting-checkbox:focus-visible{outline:2px solid highlight}}</style>
+    <script type="module" crossorigin src="/chunks/popup-C5nJWLPl.js"></script>
+  </head>
+  <body>
+    <main class="popup" aria-labelledby="app-title">
+      <header class="header">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path class="brand-v-outer" d="M4.5 6.5L12 18.5L19.5 6.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M8.5 6.5L12 12L15.5 6.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1 id="app-title" class="title">VelocityDM</h1>
+          <p class="subtitle">Browser extension</p>
+        </div>
+      </header>
+
+      <section class="status-card" aria-labelledby="status-heading">
+        <div class="status-header">
+          <span id="status-indicator" class="status-indicator" aria-hidden="true"></span>
+          <h2 id="status-heading" class="status-heading">Checking desktop…</h2>
+        </div>
+        <p id="status-detail" class="status-copy">
+          Checking local VelocityDM host (org.velocitydm.nmh)…
+        </p>
+        <p id="media-summary" class="media-copy" role="status" aria-live="polite">
+          0 video candidates on this tab
+        </p>
+      </section>
+
+      <section class="setting-card" aria-labelledby="opt-in-heading">
+        <h2 id="opt-in-heading" class="setting-heading">Download interception</h2>
+        <div class="setting-control">
+          <input type="checkbox" id="opt-in-checkbox" class="setting-checkbox" aria-describedby="opt-in-description opt-in-status" disabled>
+          <label for="opt-in-checkbox" class="setting-label">
+            Opt in to VelocityDM download handoff
+          </label>
+        </div>
+        <p id="opt-in-description" class="setting-copy">
+          Stored locally in this browser only. When enabled and desktop is connected, matching
+          downloads hand off to VelocityDM. Hold Alt while clicking to keep browser downloads.
+        </p>
+        <p id="opt-in-status" class="setting-status" role="status" aria-live="polite">
+          Loading saved preference…
+        </p>
+      </section>
+
+      <footer class="footer">
+        <button type="button" id="grant-site-access" class="site-access-button" hidden>
+          Authorize this site
+        </button>
+        <button type="button" id="close-popup" class="close-button">Close</button>
+      </footer>
+    </main>
+
+  </body>
+</html>

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-update-ytdlp-verified"
+description = "Enables the update_ytdlp_verified command without any pre-configured scope."
+commands.allow = ["update_ytdlp_verified"]
+
+[[permission]]
+identifier = "deny-update-ytdlp-verified"
+description = "Denies the update_ytdlp_verified command without any pre-configured scope."
+commands.deny = ["update_ytdlp_verified"]

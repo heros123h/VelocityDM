@@ -1,0 +1,33 @@
+[package]
+name = "velocity-nmh"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "VelocityDM Native Messaging host and local named-pipe bridge"
+build = "build.rs"
+
+[lib]
+name = "velocity_nmh"
+path = "src/lib.rs"
+
+[[bin]]
+name = "velocity-nmh"
+path = "src/main.rs"
+
+[dependencies]
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_IO",
+    "Win32_System_Pipes",
+    "Win32_System_Threading",
+] }
+
+# Host-gated: resources are only compiled when building on a Windows host.
+[target.'cfg(windows)'.build-dependencies]
+tauri-winres = "0.3.7"

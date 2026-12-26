@@ -1,0 +1,7 @@
+{
+  "identifier": "probe-main",
+  "description": "Allows only the local main webview to invoke probe_url.",
+  "local": true,
+  "webviews": ["main"],
+  "permissions": ["allow-probe-url"]
+}

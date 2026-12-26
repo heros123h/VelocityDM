@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "VelocityDM",
+  "description": "VelocityDM local download manager and video stream handoff extension",
+  "version": "1.0.1",
+  "permissions": [
+    "storage",
+    "downloads",
+    "nativeMessaging",
+    "cookies",
+    "webRequest",
+    "tabs"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "VelocityDM",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "run_at": "document_idle",
+      "js": [
+        "content-scripts/video-overlay.js"
+      ]
+    }
+  ],
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt+OOzDWbWi9YkW3yIlqeUtA6RhRDmE+TnZak3grmRn1tBfZD+GLmLdV5Yc/+dFBIyxUpvFUkxXUjod0PNvFrNUjFEqjCZRhA4B1/Z7frst4pIq+m/9H0A0eG4Xogi0R46azcNwDYmeBQItfKmz/XNrtirq3VJYxrahF1VA+qCwMm1lQtE3k6Xt9VFc5hn1ib2FZ8pYboaCdjAM7GOOCQcfFkdaI3APrFRZ+LY8XS4jwPT0NdTqHurUCUboKkbgXPre2kFprPK2mo1AgvEfg6TMIVuWDuiQ15Pv6SnBYFxph5ODx36s0o/42awAASPlFgZs/Og+ZRW8jMbSFFrMyi9wIDAQAB"
+}

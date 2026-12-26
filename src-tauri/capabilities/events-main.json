@@ -1,0 +1,7 @@
+{
+  "identifier": "events-main",
+  "description": "Lets only the local main webview subscribe to download://tick and download://state-changed (listen/unlisten only; no emit, no app commands).",
+  "local": true,
+  "webviews": ["main"],
+  "permissions": ["core:event:allow-listen", "core:event:allow-unlisten"]
+}

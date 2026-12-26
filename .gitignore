@@ -1,0 +1,16 @@
+/target/
+/.cargo-home/
+/src-tauri/gen/
+node_modules/
+/dist/
+/.pnpm-store/
+/.pnpm-cache/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.env
+.env.*
+*.log

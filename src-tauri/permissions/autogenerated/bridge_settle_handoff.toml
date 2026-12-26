@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-bridge-settle-handoff"
+description = "Enables the bridge_settle_handoff command without any pre-configured scope."
+commands.allow = ["bridge_settle_handoff"]
+
+[[permission]]
+identifier = "deny-bridge-settle-handoff"
+description = "Denies the bridge_settle_handoff command without any pre-configured scope."
+commands.deny = ["bridge_settle_handoff"]

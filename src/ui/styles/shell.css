@@ -1,0 +1,606 @@
+/*
+ * VelocityDM desktop shell: plain CSS with Fluent-inspired tokens.
+ * Follows the system light/dark preference via prefers-color-scheme.
+ * Mica is not implemented here. It needs Tauri window effects
+ * (src-tauri/src/ui_shell), so this uses a flat fallback background.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  --font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-size-body: 14px;
+  --font-size-caption: 12px;
+  --font-size-subtitle: 20px;
+  --line-height: 1.43;
+
+  --radius-control: 4px;
+  --radius-surface: 8px;
+
+  --sidebar-width: 240px;
+
+  /* Light theme (default) */
+  --bg-app: #f3f3f3;
+  --bg-surface: #fbfbfb;
+  --bg-surface-alt: #ffffff;
+  --bg-subtle-hover: rgba(0, 0, 0, 0.04);
+  --bg-subtle-pressed: rgba(0, 0, 0, 0.025);
+  --bg-subtle-selected: rgba(0, 0, 0, 0.06);
+  --stroke-surface: rgba(0, 0, 0, 0.0803);
+  --stroke-control: rgba(0, 0, 0, 0.1);
+  --text-primary: #1b1b1b;
+  --text-secondary: #5d5d5d;
+  --text-disabled: rgba(0, 0, 0, 0.3628);
+  --accent: #005fb8;
+  --status-caution: #9d5d00;
+  --status-caution-bg: #fff4ce;
+  --status-success: #0f7b0f;
+  --focus-outer: #000000;
+  --focus-inner: #ffffff;
+  --shadow-surface: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-app: #202020;
+    --bg-surface: #2b2b2b;
+    --bg-surface-alt: #2d2d2d;
+    --bg-subtle-hover: rgba(255, 255, 255, 0.06);
+    --bg-subtle-pressed: rgba(255, 255, 255, 0.04);
+    --bg-subtle-selected: rgba(255, 255, 255, 0.08);
+    --stroke-surface: rgba(255, 255, 255, 0.0698);
+    --stroke-control: rgba(255, 255, 255, 0.0837);
+    --text-primary: #ffffff;
+    --text-secondary: #c5c5c5;
+    --text-disabled: rgba(255, 255, 255, 0.3628);
+    --accent: #60cdff;
+    --status-caution: #fce100;
+    --status-caution-bg: #433519;
+    --status-success: #6ccb5f;
+    --focus-outer: #ffffff;
+    --focus-inner: #000000;
+    --shadow-surface: 0 2px 4px rgba(0, 0, 0, 0.26);
+  }
+}
+
+/* ---------- Base ---------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height);
+  color: var(--text-primary);
+  background: var(--bg-app);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+.icon {
+  flex: none;
+  display: block;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Fluent-style two-tone focus ring, keyboard focus only */
+:focus-visible {
+  outline: 2px solid var(--focus-outer);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px var(--focus-inner) inset;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 10;
+  padding: 6px 12px;
+  border-radius: var(--radius-control);
+  background: var(--bg-surface-alt);
+  color: var(--text-primary);
+  border: 1px solid var(--stroke-control);
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* ---------- Layout ---------- */
+
+.shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+  min-height: 0;
+}
+
+.shell__body {
+  display: grid;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* ---------- Title bar ---------- */
+
+.titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+}
+
+.titlebar__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.titlebar__logo {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-control);
+  color: var(--accent);
+  background: var(--bg-subtle-selected);
+}
+
+.titlebar__title {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.titlebar__tag {
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.titlebar__end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--stroke-control);
+  background: var(--bg-surface);
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+}
+
+.connection__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+}
+
+.connection--disconnected {
+  background: var(--status-caution-bg);
+}
+
+.connection--disconnected .connection__dot {
+  background: var(--status-caution);
+}
+
+.connection--connected .connection__dot {
+  background: var(--status-success);
+}
+
+/* UI language picker: native select styled as a Fluent combobox */
+.language {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.language__icon {
+  position: absolute;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.language__select {
+  min-height: 28px;
+  padding: 0 6px 0 30px;
+  border: 1px solid var(--stroke-control);
+  border-radius: var(--radius-control);
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+  transition: background-color 83ms ease;
+}
+
+.language__select:hover {
+  background-color: var(--bg-surface-alt);
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 4px 8px 12px;
+  overflow-y: auto;
+}
+
+.sidebar__heading {
+  padding: 8px 12px 6px;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 83ms ease;
+}
+
+.nav-item:hover {
+  background: var(--bg-subtle-hover);
+}
+
+.nav-item:active {
+  background: var(--bg-subtle-pressed);
+  color: var(--text-secondary);
+}
+
+.nav-item[aria-current='page'] {
+  background: var(--bg-subtle-selected);
+  font-weight: 600;
+}
+
+/* Accent pill on the selected item */
+.nav-item[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: translateY(-50%);
+}
+
+.nav-item__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Main downloads surface ---------- */
+
+.downloads {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-height: 0;
+  margin: 0 8px 8px 0;
+  border: 1px solid var(--stroke-surface);
+  border-radius: var(--radius-surface);
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-surface);
+  overflow: hidden;
+}
+
+.downloads:focus {
+  outline: none;
+}
+
+.downloads:focus-visible {
+  outline: 2px solid var(--focus-outer);
+  outline-offset: -2px;
+}
+
+.downloads__header {
+  padding: 20px 24px 8px;
+}
+
+.downloads__title {
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.toolbar-wrap {
+  padding: 4px 20px 12px;
+  border-bottom: 1px solid var(--stroke-surface);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.toolbar__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: transparent;
+  cursor: pointer;
+  transition: background-color 83ms ease;
+}
+
+.toolbar__button:hover:not(:disabled) {
+  background: var(--bg-subtle-hover);
+}
+
+.toolbar__button:active:not(:disabled) {
+  background: var(--bg-subtle-pressed);
+}
+
+.toolbar__button:disabled {
+  color: var(--text-disabled);
+  cursor: not-allowed;
+}
+
+.toolbar__note {
+  margin-top: 6px;
+  padding: 0 4px;
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+}
+
+/* Future virtualized grid goes here */
+.downloads__list {
+  display: flex;
+  min-height: 0;
+  overflow: auto;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  max-width: 420px;
+  margin: auto;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.empty-state__icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--bg-subtle-selected);
+  color: var(--text-secondary);
+}
+
+.empty-state__title {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.empty-state__body {
+  color: var(--text-secondary);
+}
+
+.empty-state__hint {
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+}
+
+/* Future progress area: speed chart and segment bar */
+.details {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 24px;
+  border-top: 1px solid var(--stroke-surface);
+  background: var(--bg-surface-alt);
+}
+
+.details__heading {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.details__body {
+  font-size: var(--font-size-caption);
+  color: var(--text-secondary);
+}
+
+/* ---------- Responsive: narrow windows ---------- */
+
+@media (max-width: 720px) {
+  .shell__body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+
+  .sidebar {
+    padding: 0 8px 8px;
+    overflow: visible;
+  }
+
+  .sidebar__heading {
+    /* Keep the heading for assistive tech; hide it visually to save space */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .sidebar__list {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .nav-item {
+    width: auto;
+    white-space: nowrap;
+  }
+
+  .nav-item[aria-current='page']::before {
+    left: 50%;
+    top: auto;
+    bottom: 0;
+    width: 16px;
+    height: 3px;
+    transform: translateX(-50%);
+  }
+
+  .downloads {
+    margin: 0 8px 8px;
+  }
+
+  .downloads__header {
+    padding: 16px 16px 4px;
+  }
+
+  .toolbar-wrap {
+    padding: 4px 12px 10px;
+  }
+
+  .details {
+    padding: 10px 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .titlebar__tag {
+    display: none;
+  }
+
+  /* Longer Vietnamese status text can push the language picker to a new line */
+  .titlebar,
+  .titlebar__end {
+    flex-wrap: wrap;
+  }
+
+  .toolbar__button span {
+    /* Icon-only buttons on very narrow windows; label kept for assistive tech */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+/* ---------- Accessibility preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .nav-item[aria-current='page'] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .nav-item[aria-current='page']::before,
+  .connection__dot {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+
+  .toolbar__button:disabled {
+    color: GrayText;
+  }
+
+  .downloads,
+  .connection,
+  .language__select {
+    border-color: CanvasText;
+  }
+}

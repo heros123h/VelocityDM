@@ -1,0 +1,43 @@
+[package]
+name = "velocitydm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = "2"
+
+[dependencies]
+reqwest = "0.13.5"
+# Milestone A persistence: SQLite WAL with the frozen 0001_init.sql schema.
+# `bundled` compiles SQLite with the MSVC toolchain (no system DLL needed).
+rusqlite = { version = "0.37", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# SHA-256 verification of finished downloads (DL-06).
+sha2 = "0.11"
+tauri = "2"
+# Cancellation (`Notify`) and limiter/backoff sleeps for engine tasks. Same
+# tokio as Tauri's runtime; only features, no new crates.
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "sync", "time"] }
+# SPEC 3.3 / 4.3: the already-tested Native Messaging pipe server
+# (`\\.\pipe\velocitydm-ipc-v1`) and its shared request schema. Path
+# dependency on the workspace crate; no new registry crates.
+velocity-nmh = { path = "../crates/velocity-nmh" }
+
+[dev-dependencies]
+tauri = { version = "2", features = ["test"] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+# Windows PE VersionInfo extras. tauri-build 2.8.1 creates exactly one
+# tauri_winres::WindowsResource (VS_VERSION_INFO + RT_MANIFEST + icon), and
+# `WindowsResource::new()` reads this table from this crate's Cargo.toml.
+# tauri-build then sets FileVersion/ProductVersion (tauri.conf.json `version`),
+# ProductName/FileDescription (`productName`), CompanyName (`bundle.publisher`)
+# and LegalCopyright (`bundle.copyright`). It does not set the keys below, so
+# they pass through into the same single resource. No second .rc is compiled.
+[package.metadata.tauri-winres]
+OriginalFilename = "VelocityDM.exe"
+InternalName = "VelocityDM"

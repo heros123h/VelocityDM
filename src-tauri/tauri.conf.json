@@ -1,0 +1,27 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "VelocityDM",
+  "version": "1.0.0",
+  "identifier": "org.velocitydm.app",
+  "build": {
+    "beforeDevCommand": "pnpm run dev",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "pnpm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      { "label": "main", "title": "VelocityDM — Wave 0", "width": 720, "height": 480, "visible": false }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost",
+      "devCsp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420"
+    }
+  },
+  "bundle": {
+    "active": false,
+    "publisher": "VelocityDM",
+    "copyright": "Copyright (c) VelocityDM contributors. Licensed under the MIT License.",
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}

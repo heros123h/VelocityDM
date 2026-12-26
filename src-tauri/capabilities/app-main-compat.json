@@ -1,0 +1,26 @@
+{
+  "identifier": "app-main-compat",
+  "description": "Keeps the previously registered non-probe application commands reachable from the local main webview.",
+  "local": true,
+  "webviews": ["main"],
+  "permissions": [
+    "allow-create-download",
+    "allow-create-batch-downloads",
+    "allow-pause-download",
+    "allow-resume-download",
+    "allow-refresh-download-url",
+    "allow-delete-download",
+    "allow-set-global-speed-limit",
+    "allow-control-queue",
+    "allow-update-queue-config",
+    "allow-open-completed-file",
+    "allow-get-media-tools-status",
+    "allow-update-ytdlp-verified",
+    "allow-get-app-settings",
+    "allow-save-app-settings",
+    "allow-list-downloads",
+    "allow-set-download-speed-limit",
+    "allow-bridge-handoff-ready",
+    "allow-bridge-settle-handoff"
+  ]
+}
